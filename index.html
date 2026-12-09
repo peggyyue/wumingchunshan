@@ -1091,6 +1091,7 @@ function renderStudioBrief(){
 }
 
 function renderFiles(){
+  pauseMedia($('#farea'));
   if (state.folder === 'brief'){ renderStudioBrief(); return; }
   $('#farea').classList.remove('briefmode');
   const list = filesIn(state.folder);
@@ -1127,6 +1128,7 @@ const hl = (text, refs) => {
 const drow = (k, v) => '<div class="row"><span class="k">'+k+'</span><span class="v">'+esc(v || '—')+'</span></div>';
 
 function renderDetail(){
+  pauseMedia($('#farea'));
   const f = findFile(state.file);
   if (!f) return renderFiles();
   $('#farea').classList.remove('briefmode');
@@ -1140,7 +1142,8 @@ function renderDetail(){
     +   '<div class="dback" data-act="file-close">← 返回文件列表</div>'
     +   (isAudio
         ? '<div class="daudio"><div class="adisc">♫</div><div class="atitle">'+esc(f.name)+'</div>'
-          + '<audio controls preload="metadata" src="'+esc(f.audio)+'"></audio></div>'
+          + '<audio controls preload="metadata" src="'+esc(f.audio)+'"></audio>'
+          + '<div class="audio-status hidden" role="status"></div></div>'
         : isDoc
           ? '<pre class="docfull">'+esc(f.text || '')+'</pre>'
           : hasVideo
@@ -1186,12 +1189,26 @@ function renderDetail(){
   }
   const au = document.querySelector('.daudio audio');
   if (au){
-    const wrap = au.closest('.daudio');
+    const wrap = au.closest('.daudio'), status = $('.audio-status', wrap);
+    const paths = Array.from(new Set([f.audio, f.audio.replace(/^assets\//, '')]));
+    let pathIndex = 0;
     const on = () => wrap.classList.add('playing');
     const off = () => wrap.classList.remove('playing');
     au.addEventListener('play', on);
     au.addEventListener('pause', off);
     au.addEventListener('ended', off);
+    au.addEventListener('loadedmetadata', () => status.classList.add('hidden'));
+    au.addEventListener('error', () => {
+      off();
+      if (!au.isConnected) return;
+      if (pathIndex + 1 < paths.length){
+        au.src = paths[++pathIndex];
+        au.load();
+        return;
+      }
+      status.textContent = '音频暂不可用，请稍后重试。';
+      status.classList.remove('hidden');
+    });
   }
 }
 
@@ -1212,7 +1229,8 @@ function copyPrompt(){
 
 function downloadFile(){
   const f = findFile(state.file); if (!f) return;
-  const url = f.video || f.audio || f.file || (f.src && !f.src.startsWith('data:') ? f.src : '');
+  const audio = f.type === 'audio' ? $('.daudio audio') : null;
+  const url = (audio && audio.currentSrc) || f.video || f.audio || f.file || (f.src && !f.src.startsWith('data:') ? f.src : '');
   if (!url){ toast('此素材暂不提供下载', true); return; }
   const a = document.createElement('a');
   a.href = url; a.download = f.name.replace(/[\\/:*?"<>|]/g, '_'); a.click();
@@ -1224,7 +1242,11 @@ function downloadFile(){
 /* =========================================================================
  * 8. 视图切换与事件
  * ========================================================================= */
+function pauseMedia(root=document){
+  $$('video, audio', root).forEach(media => media.pause());
+}
 function goto(v){
+  pauseMedia();
   state.view = v;
   $('#briefView').classList.toggle('hidden', v !== 'brief');
   $('#studioView').classList.toggle('hidden', v !== 'studio');
