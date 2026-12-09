@@ -455,12 +455,12 @@ const PROJECT = {
   stats: { shots: 7, elements: 8, duration: '2:16', models: 2 },
   model: 'GPT 2.0（首帧、主体图） · Seedance 2.5（视频）',
   timeline: [
-    { t: '剧本',     d: '四幕志怪短剧一次输入：起·她被选中 / 承·她在变化 / 转·她走进茧 / 合·蛾群升空与空茧，120 秒时间戳分镜与声音设计总则同步给出。', s: 'done' },
-    { t: '主体设定', d: 'GPT 2.0 生成 Elements：阿绣（三视图）、姐姐、幼年阿绣、阿绣的屋子、山村晒场祭台、干枯蛾翅、蓝色绣花鞋。', s: 'done' },
-    { t: '分镜表',   d: '10 镜分镜表《蛾仙选祭录》：画面描述、首帧图提示词、首尾帧 / 参考生视频提示词、主体列表与时长齐备，后续合并为 7 组成片镜头。', s: 'done' },
-    { t: '首帧生成', d: '按图片生成提示词产出 5 张分镜帧：统一低饱和青绿、潮湿雾气、轻微胶片颗粒、低调光。', s: 'done' },
-    { t: '视频生成', d: 'Seedance 2.5 首尾帧 / 参考生视频，单镜 4–30 秒；每个镜头先出多版非定稿再收敛到定稿，全程无 BGM，只用环境音与低频心跳。', s: 'now' },
-    { t: '成片',     d: '各定稿镜头按「切黑 + 音效延续」衔接，输出 2 分 16 秒成片《无明春山》。', s: '' }
+    { t: '剧本',     d: '以「被选中—身体异变—走入茧中—蜕变与空茧」构成四幕叙事，蓝色绣花鞋贯穿童年记忆与献祭仪式。', s: 'done' },
+    { t: '主体设定', d: '通过 GPT 2.0 建立角色、场景与道具形象，让阿绣、姐姐、祭台与蓝色绣花鞋在不同镜头中保持连续。', s: 'done' },
+    { t: '分镜表',   d: '《蛾仙选祭录》以 10 镜分镜组织画面、声音与节奏，记录首帧和视频提示词，并在创作中调整为成片结构。', s: 'done' },
+    { t: '首帧生成', d: '分镜帧以低饱和青绿、潮湿雾气、幽绿烛火与轻微胶片颗粒，建立统一的视觉基调。', s: 'done' },
+    { t: '视频生成', d: '使用 Seedance 2.5 的首尾帧与参考生视频，比较不同版本的构图、动作与氛围，选出定稿镜头。', s: 'done' },
+    { t: '成片',     d: '以「切黑 + 音效延续」串联镜头，环境音与低频心跳构成声音叙事，完成 2 分 16 秒短片《无明春山》。', s: 'done' }
   ],
   prompts: [
     { no:'shot1', dur:'0:20',
@@ -494,7 +494,7 @@ const PROJECT = {
       video:'0-8s 夜雾中的人形茧壳几乎静止地悬着。过了片刻，茧体内部传来极轻、极慢的起伏，像某种呼吸，又像错觉。湿丝缝隙间偶尔漏出一线暗金色微光，随即熄灭。举着蓝色蜡烛的村民没有立刻抬头，直到最后一声低沉的心跳从地下传来，众人才缓慢地望向茧壳。（音效：低频心跳逐渐放慢，最后只剩一声闷响，不使用爆裂音）\n\n8-18s 茧壳表面的湿丝从中央开始松动，裂口没有炸开，只是无声地向两侧缓慢分开。黑暗里先掠过一只模糊的蛾影，随后又有几道影子从雾中穿出，数量无法看清。鳞粉并非倾泻，而是在微弱冷光中零散飘落，像灰尘或远处的细雪。村民仰头跪下，手中的空茧微微颤抖，脸上浮现近乎虔诚的笑。（画面碎片：湿润蛾翼一闪而过、指间落下的微光、被雾遮住的仰望面孔；不出现万蛾冲天和荧蓝染空）\n\n18-24s 雾重新遮住晒场。蛾影逐渐消失，茧壳下只剩一道站立的身影。她背对镜头，双辫仍在夜风中轻晃，颈肩似乎覆盖着细密鳞纹，背后垂着两片尚未完全展开的湿翼。翼膜偶尔轻轻收缩，像仍在呼吸。她没有转身，轮廓与夜色逐渐融为一体。（微恐：不展示正脸，不明确呈现完整异形，只通过鳞纹和湿翼暗示她已经不再是人）\n\n24-28s 一枚空蚕茧从她脚边慢慢滚出，在潮湿石地上转了半圈，停在一只小小的蓝色绣鞋旁。绣鞋没有移动，鞋面上的湿丝在微光中轻轻收缩，像刚刚留下不久。远处的身影始终没有回头。\n\n28-30s 几粒鳞粉从夜雾中缓慢落下，覆在蓝色绣鞋上。画面没有立即切黑，先停留在鞋面片刻；背景中的人影被雾一点点吞没，最后只剩一片模糊的暗色。（音效：一声极远、几乎听不清的铜铃；铃声结束后保留短暂的环境死寂，再淡出全黑）',
       params:['巨大人形茧壳','阿绣','空蚕茧','蓝色绣鞋'] },
     { no:'shot7', dur:'0:10',
-      text:'追加素材：浓雾中的湿丝特写（该镜头的提示词未登记，可后续补入）。',
+      text:'片尾：黑屏中逐渐显现游戏标志与「无明春山」标题，蚕丝与蛾翼元素延续全片的志怪氛围。',
       first:'',
       video:'',
       params:[] }
@@ -511,11 +511,10 @@ const PROJECT = {
     ],
     Props: [
       { id:'p1', name:'干枯蛾翅',   note:'关键道具 · 吞服异变', src:'assets/el-moth-wing.webp' },
-      { id:'p2', name:'蓝色绣花鞋', note:'情感锚点 · 姐姐遗物', src:'assets/el-shoes.webp' },
-      { id:'p3', name:'空蚕茧',     note:'仪式道具',            src:'' }
+      { id:'p2', name:'蓝色绣花鞋', note:'情感锚点 · 姐姐遗物', src:'assets/el-shoes.webp' }
     ],
     Generations: [
-      { id:'g1', name:'最终成片 · 无明春山', note:'2:16 · 五镜成片', src:'assets/无明春山-封面.webp', video:'assets/无明春山.mp4' }
+      { id:'g1', name:'最终成片 · 无明春山', note:'2:16 · 游戏衍生剧情片', src:'assets/无明春山-封面.webp', video:'assets/无明春山.mp4' }
     ],
     Uploads: [
       { id:'u1', name:'剧本 · 四幕志怪短剧', note:'四幕结构 · 120s 分镜',  src:'' },
@@ -535,34 +534,33 @@ const PROJECT = {
       + '她在幽绿灯火与低声吟唱里一步步走向祭台的人形蚕茧，在众人虔诚的注视中完成蜕变'
       + '——而姐姐留下的那双蓝色绣花鞋，让这场献祭带上宿命轮回与诡谲哀伤的底色。',
     about: [
-      '《无明春山》是一支 2 分 16 秒的游戏衍生剧情片，中式志怪民俗恐怖。全片由 AI 生成，'
-        + '没有实拍、没有布景、没有摄影机；7 组镜头按「切黑 + 音效延续」衔接，全程无 BGM，只保留环境音与低频心跳。',
-      '全片统一在低饱和青绿：潮湿雾气、幽绿烛火、轻微胶片颗粒，低调光。异变不用特效交代，'
-        + '只落在颈侧鳞纹、腕间抽丝、瞳孔里两点蛾光这类细节上；画面里没有怪物、血腥、夸张变形与字幕。'
-        + '她把身体的变化认作仙缘，片中不点破。'
+      '《无明春山》是一支 2 分 16 秒的 AI 游戏衍生剧情片，以中式志怪与民俗仪式讲述一场被误认作仙缘的蜕变。'
+        + '镜头以「切黑 + 音效延续」衔接，环境音与低频心跳替代配乐，让不安藏在仪式的静默中。',
+      '低饱和青绿、潮湿雾气、幽绿烛火与轻微胶片颗粒，构成全片克制的视觉气质。'
+        + '颈侧鳞纹、腕间湿丝与瞳孔中的蛾光，逐步透露阿绣身体的变化；蓝色绣花鞋则将眼前的仪式与童年的失落连接起来。'
     ],
     tools: [
       { name:'GPT 2.0', use:'首帧、主体图' },
       { name:'Seedance 2.5', use:'视频' }
     ],
-    c1: '一个资产是一组「文字 + 图像」：文字描述符逐字写进每一条提示词，图像负责把模型锚住。'
-      + '项目登记了 8 个主体——阿绣、姐姐、幼年阿绣、山村晒场祭台、阿绣的屋子、干枯蛾翅、蓝色绣花鞋，'
-      + '以及蛾仙四视图变体。工作台里每条提示词的主体都以 @名称 高亮，点开 descriptor 就能看到原文。',
-    c2: '每一条视频提示词都以同一段风格前缀开头，先把色调、空气、颗粒和光比钉死，再写镜头内容。',
-    c3: '10 镜分镜表《蛾仙选祭录》最后合并为 7 组镜头。每组先出多版非定稿，再收敛到定稿；'
-      + 'shot1 的 8 版非定稿共用一条提示词，定稿2 则换成参考生视频，只挂主体形象与场景参考，'
-      + '并明确要求切换构图。完整素材与逐镜提示词在左侧文件树里查看。',
-    c4: '跨镜最容易散掉的是物件与身体的连续性：蓝色绣花鞋、干蛾翅、空蚕茧、湿丝、尚未展开的湿翼，'
-      + '在各自镜头里都被重新点名一次。表演层照 ACTING SKILL.md 写——表演是压力下的行为，不是情绪的展示；'
-      + '写状态而不是转变，眼睛先于台词。',
-    c5: '7 段定稿按「切黑 + 音效延续」衔接成 2 分 16 秒成片，全片无 BGM，点开即可播放。',
+    c1: '角色、场景与道具以文字设定和参考图共同建立。阿绣、姐姐、幼年阿绣、山村晒场祭台、阿绣的屋子、'
+      + '干枯蛾翅、蓝色绣花鞋，以及蛾仙四视图变体，构成项目的主体设定。'
+      + '这些反复出现的形象，为跨镜头叙事提供视觉锚点。',
+    c2: '提示词围绕低饱和青绿、潮湿空气、胶片颗粒与低调光展开，让不同场景共享同一种幽暗、克制的气质。',
+    c3: '《蛾仙选祭录》的 10 镜分镜表为画面与节奏提供起点，镜头在多轮生成与筛选中逐渐形成成片结构。'
+      + '以开场为例，早期版本使用同一条提示词比较效果，另一版定稿转为参考生视频，以主体和场景参考尝试不同构图。'
+      + '工作台保留了定稿、未采用版本与逐镜提示词，呈现这一过程中的选择。',
+    c4: '蓝色绣花鞋、干蛾翅、空蚕茧、湿丝与尚未展开的湿翼，连接起不同镜头中的物件与身体变化。'
+      + '表演设计参考 ACTING SKILL.md，将情绪落在压力下的具体行为中：目光、呼吸和细微动作先于台词，'
+      + '让观众从细节感受到阿绣的信任与不安。',
+    c5: '2 分 16 秒成片以「切黑 + 音效延续」串联叙事，不使用背景配乐，让环境音、低频心跳与静默共同延续悬念。',
     assetNotes: {
       'a-azxiu': '主角 · 三视图设定。描述符里锁住双辫、圆眼、旧式浅色布衣，以及颈肩若隐若现的细密鳞纹，让「她在变」从第一张设定图就埋下。',
       'a-shoes': '情感锚点 · 姐姐遗物。它从童年的礼物一路滚到成片末尾——一枚空蚕茧停在鞋旁，鳞粉缓缓覆上。跨镜靠的就是这类可复用的具象物件。'
     }
   },
   results: [
-    { id:'r1', title:'最终成片 · 2:16', dur:'2:16', src:'assets/无明春山-封面.webp', video:'assets/无明春山.mp4', params:['Seedance 2.5','5 镜头','切黑衔接','无 BGM'] },
+    { id:'r1', title:'最终成片 · 2:16', dur:'2:16', src:'assets/无明春山-封面.webp', video:'assets/无明春山.mp4', params:['Seedance 2.5','游戏衍生剧情片','切黑衔接','无 BGM'] },
   ]
 };
 
@@ -686,7 +684,7 @@ function renderBrief(){
 
   <div class="sec">
     <h2>成片 <em>Final cut</em></h2>
-    <div class="hint">《${esc(P.name)}》· ${esc(s.duration)} · 点击播放控件即可观看；视频随包分发，不需要联网。</div>
+    <div class="hint">《${esc(P.name)}》· ${esc(s.duration)} · 中式志怪民俗恐怖短片</div>
     <div class="film">
       <video id="finalPlayer" controls preload="metadata" playsinline poster="${esc(P.elements.Generations[0].src)}">
         <source src="${esc(P.elements.Generations[0].video)}" type="video/mp4">
@@ -696,7 +694,7 @@ function renderBrief(){
 
   <div class="sec">
     <h2>创作过程 <em>How it was made</em></h2>
-    <div class="hint">从剧本到成片的完整链路，每个节点都可以点开查看当时的设置。</div>
+    <div class="hint">从故事构思、主体设定到镜头迭代，回顾《无明春山》的创作过程。</div>
     <div class="tl">
       ${P.timeline.map(t => '<div class="item '+t.s+'"><div class="t">'+esc(t.t)
         + (t.s==='now'?'<i>· 进行中</i>':'')+'</div><div class="d">'+esc(t.d)+'</div></div>').join('')}
@@ -705,7 +703,7 @@ function renderBrief(){
 
   <div class="sec">
     <h2>全部提示词 <em>All prompts</em></h2>
-    <div class="hint">共 ${P.prompts.length} 条镜头提示词，点击任意一条展开完整文本与摄影机参数。</div>
+    <div class="hint">按镜头整理画面描述与生成提示词，展开查看创作细节。</div>
     <div class="plist">
       ${P.prompts.map(p => `
         <div class="pitem" data-act="ptoggle">
@@ -736,14 +734,14 @@ function renderBrief(){
 
   <div class="sec">
     <h2>资产 <em>Elements</em></h2>
-    <div class="hint">角色、地点与道具只需创建一次，即可跨镜头、跨项目复用。</div>
+    <div class="hint">角色、场景与关键道具，共同构成《无明春山》的视觉世界。</div>
     ${['Characters','Locations','Props','Generations'].map(k =>
       '<div class="wgroup"><h3>'+esc(zh(k))+'</h3><div class="wall">'+wall(k)+'</div></div>').join('')}
   </div>
 
   <div class="sec">
     <h2>Skill 文件 <em>Acting system</em></h2>
-    <div class="hint">本项目表演层提示词所依据的方法文件，随包分发，可下载或直接在页面内阅读。</div>
+    <div class="hint">本项目表演设计参考的行为与镜头方法，支持在线阅读与下载。</div>
     <div class="skill">
       <div class="sicon">MD</div>
       <div class="sbody">
@@ -1115,9 +1113,7 @@ function renderFiles(){
                   + '</div>')
           + '<div class="nm">'+esc(f.name)+'</div>'
           + '<div class="md">'+esc(f.type === 'doc' || f.type === 'audio' ? f.note : f.model+' · '+(f.aspect || '—'))+'</div></div>').join('') + '</div>'
-      : '<div class="fempty">此文件夹暂无已上传素材'
-        + (meta.plan ? '<div class="plan">规划内容：'+esc(meta.plan)+'</div>' : '')
-        + '</div>');
+      : '<div class="fempty">此分类暂无展示素材</div>');
 }
 
 /* =========================================================================
@@ -1150,7 +1146,7 @@ function renderDetail(){
           : hasVideo
             ? '<video id="dvid" src="'+esc(f.video)+'" poster="'+esc(srcOf(f.src, f.name))+'" autoplay muted loop playsinline></video>'
             : '<img src="'+esc(srcOf(f.src, f.name))+'" data-ph="'+esc(f.name)+'" onerror="phFallback(this)" alt="">'
-              + (f.type === 'video' ? '<div class="novid">片段待生成（占位）</div>' : ''))
+              + (f.type === 'video' ? '<div class="novid">视频暂不可播放</div>' : ''))
     +   '<div class="dbar">'
     +     (hasVideo
           ? '<span id="tcur">0:00</span><div class="track" id="dtrack"><i id="dfill"></i></div>'
@@ -1161,7 +1157,7 @@ function renderDetail(){
     +   '<div class="duser"><div class="dav">X</div><div class="dn"><b>xumi</b><i>Author</i></div>'
     +     '<span class="sp"></span><span class="dx" data-act="file-close">×</span></div>'
     +   '<div class="dsec"><span>'+(isAssetDoc ? 'FILE INFO' : 'PROMPT')+'</span><button class="cpy" data-act="copy">Copy</button></div>'
-    +   '<div class="dprompt" id="dprompt">'+(isAssetDoc ? esc(f.note || '') : hl(f.prompt || '该版本的提示词未登记。', f.refs))+'</div>'
+    +   '<div class="dprompt" id="dprompt">'+(isAssetDoc ? esc(f.note || '') : hl(f.prompt || '此版本暂无提示词可供查看。', f.refs))+'</div>'
     +   '<div class="dsee" data-act="see-all">See all ↓</div>'
     +   '<div class="dsec" style="margin-top:12px"><span>DETAILS</span></div>'
     +   '<div class="dtable">'
@@ -1217,7 +1213,7 @@ function copyPrompt(){
 function downloadFile(){
   const f = findFile(state.file); if (!f) return;
   const url = f.video || f.audio || f.file || (f.src && !f.src.startsWith('data:') ? f.src : '');
-  if (!url){ toast('演示占位：该文件待补齐后可下载', true); return; }
+  if (!url){ toast('此素材暂不提供下载', true); return; }
   const a = document.createElement('a');
   a.href = url; a.download = f.name.replace(/[\\/:*?"<>|]/g, '_'); a.click();
   toast('开始下载：' + f.name);
